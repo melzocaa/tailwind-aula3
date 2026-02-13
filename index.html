@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Aula 03: Tailwind CSS - Mobile First</title>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+  </head>
+  <body class="bg-slate-50 dark:bg-slate-900 transition-colors duration-300 min-h-screen flex flex-col items-center p-6">
+
+    <!-- Botão alternar os temas claro e escuro -->
+    <div class="w-full max-w-md flex justify-end mb-8">
+        <button id="toggle" class="p-2 bg-slate-200 dark:bg-slate-700 rounded-full text-sm font-medium text-slate-800 dark:text-slate-100">
+            🌙/☀️ Alterna Tema
+        </button>
+    </div>
+    <!-- Botão alternar os temas claro e escuro -->
+
+    <!-- titulo da página -->
+   <header class="text-center mb-10">
+    <h1 class="text-3xl font-bold text-slate-800 dark:text-white md:text-4xl">
+        Fundamentos Tailwind CSS
+    </h1>
+
+    <p class="text-slate-600 dark:text-slate-400 mt-2">
+        Exemplo de Aula: Mobile First e Dark Mode
+    </p>
+   </header>
+    <!-- titulo da página -->
+
+
+   <!-- tela de login -->
+   <main class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg w-full md:w-96 md:mx-auto border border-slate-200 dark:border-slate-700">
+
+    <h2 class="text-2xl font-semibold text-slate-800 dark:text-white mb-6 text-center">Login</h2>
+
+    <div class="flex flex-col gap-4">
+        <div>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1 ">E-mail</label>
+            <input type="email" placeholder="Seu@email.com" class="w-full border border-slate-300 dark:border-slate-600 rounded-lg p-2.5 bg-transparent dark:text-white focus: ring-2 focus:ring-red-500 outline-none">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Senha</label>
+            <input type="senha" placeholder="***********" class="w-full border border-slate-300 dark:border-slate-600 rounded-lg p-2.5 bg-transparent dark:text-white focus: ring-2 focus:ring-red-500 outline-none">
+        </div>
+
+        <button class="w-full bg-red-500 hover:bg-green-600 text-white font-medium py-2 rounded-lg transition-colors duration-300">
+            Entrar
+        </button>
+    </div>
+   </main>
+    <!-- tela de login -->
+
+    <footer class="mt-12 text-sm text-slate-500 dark:text-slate-500 text-center max-w-sm">
+        <p>📱 Mobile: Botão Transparente/Borda vermelha</p>
+        <p>💻 Desktop: Botão com fundo vermelho/texto branco</p>
+    </footer>
+
+    <script>
+        const btn = document.querySelector('#toggle');
+        const html = document.documentElement;
+
+        btn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+    </script>
+
+  </body>
+</html>
